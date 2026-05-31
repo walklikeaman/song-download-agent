@@ -39,6 +39,7 @@
 | [artist-the-call.md](artist-the-call.md) | 5/8 tracks downloaded (Qobuz+Amazon mixed); 3 unavailable in lossless (Modern Romans/self-titled); Qobuz non-sample + Amazon unavailable-for-streaming quirks; python3 path note |
 | [artist-common-saints.md](artist-common-saints.md) | 6 tracks, all Hi-Res 24-bit from Qobuz (Cinema 3000 + singles/EPs); lucida mid-download abort quirk |
 | [artist-mike-sanders.md](artist-mike-sanders.md) | 3 instrumental singles from Qobuz (Soul Arch/Wave Paths Hi-Res); repeated lucida abort-on-fetch |
+| [artist-jesse-roper.md](artist-jesse-roper.md) | Sweet Little Caroline (Hi-Res 24/44.1, Amazon, Blues-Rock) |
 
 ## Error pages
 
