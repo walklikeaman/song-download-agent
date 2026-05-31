@@ -36,6 +36,7 @@
 | [artist-violet-grohl.md](artist-violet-grohl.md) | Session notes, ASINs, 3 tracks (Bug In The Cake, 595, THUM); CD quality |
 | [artist-paul-mccartney.md](artist-paul-mccartney.md) | Session notes, ASINs, 3 tracks from The Boys of Dungeon Lane (2026); standard vs deluxe edition ASINs; lucida uh-oh retry |
 | [artist-kurt-vile.md](artist-kurt-vile.md) | Session notes, ASINs, 4 tracks (Philadelphia's been good to me + Back to Moon Beach); lucida flaky-click + 520 outage; Spotify full-event removal fix |
+| [artist-the-call.md](artist-the-call.md) | 5/8 tracks downloaded (Qobuz+Amazon mixed); 3 unavailable in lossless (Modern Romans/self-titled); Qobuz non-sample + Amazon unavailable-for-streaming quirks; python3 path note |
 
 ## Error pages
 
