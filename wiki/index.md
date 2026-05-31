@@ -37,6 +37,8 @@
 | [artist-paul-mccartney.md](artist-paul-mccartney.md) | Session notes, ASINs, 3 tracks from The Boys of Dungeon Lane (2026); standard vs deluxe edition ASINs; lucida uh-oh retry |
 | [artist-kurt-vile.md](artist-kurt-vile.md) | Session notes, ASINs, 4 tracks (Philadelphia's been good to me + Back to Moon Beach); lucida flaky-click + 520 outage; Spotify full-event removal fix |
 | [artist-the-call.md](artist-the-call.md) | 5/8 tracks downloaded (Qobuz+Amazon mixed); 3 unavailable in lossless (Modern Romans/self-titled); Qobuz non-sample + Amazon unavailable-for-streaming quirks; python3 path note |
+| [artist-common-saints.md](artist-common-saints.md) | 6 tracks, all Hi-Res 24-bit from Qobuz (Cinema 3000 + singles/EPs); lucida mid-download abort quirk |
+| [artist-mike-sanders.md](artist-mike-sanders.md) | 3 instrumental singles from Qobuz (Soul Arch/Wave Paths Hi-Res); repeated lucida abort-on-fetch |
 
 ## Error pages
 
