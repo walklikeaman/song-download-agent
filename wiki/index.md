@@ -40,6 +40,7 @@
 | [artist-common-saints.md](artist-common-saints.md) | 6 tracks, all Hi-Res 24-bit from Qobuz (Cinema 3000 + singles/EPs); lucida mid-download abort quirk |
 | [artist-mike-sanders.md](artist-mike-sanders.md) | 3 instrumental singles from Qobuz (Soul Arch/Wave Paths Hi-Res); repeated lucida abort-on-fetch |
 | [artist-jesse-roper.md](artist-jesse-roper.md) | Sweet Little Caroline (Hi-Res 24/44.1, Amazon, Blues-Rock) |
+| [artist-kevin-morby.md](artist-kevin-morby.md) | 8 tracks from Qobuz (7 Hi-Res); 5 albums 2014–2026; heavy lucida flakiness + retry pattern |
 
 ## Error pages
 
