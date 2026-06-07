@@ -41,6 +41,7 @@
 | [artist-mike-sanders.md](artist-mike-sanders.md) | 3 instrumental singles from Qobuz (Soul Arch/Wave Paths Hi-Res); repeated lucida abort-on-fetch |
 | [artist-jesse-roper.md](artist-jesse-roper.md) | Sweet Little Caroline (Hi-Res 24/44.1, Amazon, Blues-Rock) |
 | [artist-kevin-morby.md](artist-kevin-morby.md) | 8 tracks from Qobuz (7 Hi-Res); 5 albums 2014–2026; heavy lucida flakiness + retry pattern |
+| [artist-fink.md](artist-fink.md) | 4 tracks (The City Is Coming To Erase It All 2026, Hi-Res 24/48); lucida Qobuz-down → Amazon album per-track expand workaround |
 
 ## Error pages
 
