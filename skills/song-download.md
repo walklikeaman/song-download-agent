@@ -20,6 +20,64 @@ the system so every future run starts smarter.
 
 ---
 
+## Standing user rules (do NOT violate)
+
+1. **Amazon Music FIRST, Qobuz as fallback.** Always search the song on Amazon Music before
+   Qobuz. Only if it isn't on Amazon do you go to Qobuz/Tidal/Deezer. (Quality priority still
+   applies once you've chosen a working source.)
+2. **No lucida token / browser UI only.** There is no usable lucida API token. Download by
+   driving the lucida.to web UI in the browser: open the `?url=…` page and click the
+   `.download-button` ("download track"). Never rely on the token-based fetch flow below as the
+   primary path — it's kept only for reference.
+3. **Never grab a lossy copy.** If a track exists only as MP3/lossy, stop and tell the user; do
+   not download it.
+4. **Don't trigger Spotify playback** ("don't load my song"). The Liked Songs page autoplays on
+   load — pause it immediately via `[data-testid="control-button-playpause"]`.
+
+## When lucida won't resolve a track — try the OTHER source, don't give up
+
+**This is the #1 failure to avoid.** If `https://lucida.to/?url=<TRACK_URL>&country=auto` does
+NOT show a download button — e.g. it returns the lucida **homepage**, an "uh-oh / Could not
+initialize request" error, or "Could not get non-sample file" — that usually means **one
+service's backend is down, not all of lucida.** Do NOT conclude "lucida is down" and stop.
+Walk this ladder:
+
+1. **Switch the source service.** If `open.qobuz.com/track/ID` fails, the Qobuz resolver is down →
+   use **Amazon Music** instead (and vice-versa). Per the standing rule Amazon is first anyway.
+2. **If Amazon search only shows the whole album (no per-track listings)** — common for many
+   artists — feed lucida the **Amazon ALBUM** URL and expand the tracklist to get per-track ASINs:
+   ```
+   https://lucida.to/?url=https://music.amazon.com/albums/<ALBUM_ASIN>&country=auto
+   ```
+   Then click/expand the `<summary>` labelled **"tracklist"**. Each track row contains a per-track
+   link of the form `/?url=https%3A%2F%2Fmusic.amazon.com%2Ftracks%2F<TRACK_ASIN>`. Scrape those
+   `TRACK_ASIN`s (read the `<details>` element's anchors), then download each one normally via
+   `https://lucida.to/?url=https://music.amazon.com/tracks/<TRACK_ASIN>&country=auto`.
+   Get the ALBUM_ASIN from `amazon.com/s?k=<artist>+<album>&i=digital-music` (album result) or the
+   Spotify album name.
+3. **Only after Amazon, Qobuz, Tidal AND Deezer all genuinely fail** for a track do you declare it
+   unavailable in lossless and leave it in Liked Songs for the user to decide.
+
+### lucida UI download is flaky — confirm it actually started
+
+- The first `.download-button` click often does NOT start the download (and sometimes registers
+  with a >12s delay → double-clicking makes a `Foo (1).flac` duplicate; move dups to Trash, don't
+  permanently delete). Reliable loop per track:
+  1. Click `.download-button`.
+  2. After ~18–22s check `~/Downloads` for a growing `*.crdownload`.
+  3. If none appeared, **reload the `?url=` page and click again**; repeat 2–3×.
+  4. A `*.crdownload` that appears then vanishes with no `.flac` = aborted mid-download → retry.
+- Wait for the `.flac` to fully land (no `*.crdownload`) before navigating to the next track.
+
+### Environment gotchas seen in practice
+- Use **`/usr/local/bin/python3 tag_fixer.py`** — the bare `python3` on PATH sometimes lacks `requests`.
+- Multiple Chrome browsers / extension drops: `list_connected_browsers` → `select_browser` with the
+  iMac deviceId. The Liked-Songs list virtualizes — scroll top/mid/bottom to capture all rows.
+- Spotify "Remove from Liked Songs" sometimes doesn't persist with a bare `.click()` — dispatch a
+  full pointer/mouse event sequence (pointerover→pointerdown→mousedown→pointerup→mouseup→click).
+
+---
+
 ## Quick reference
 
 | Thing | Value |
@@ -301,11 +359,17 @@ git push origin main
 | File on laptop, not iMac | Wrong browser — re-run `select_browser` with iMac deviceId |
 | `.m4a` instead of `.flac` | No FLAC on Amazon Music — skip tag_fixer (FLAC only) |
 | Page navigated away mid-poll | CDN returned HTML — re-navigate to lucida.to, fresh rip |
+| **lucida `?url=` shows homepage / "uh-oh" / "could not initialize" / "non-sample file"** | **That service's backend is down — switch source. Use the Amazon ALBUM url + expand tracklist for per-track ASINs (see "When lucida won't resolve a track" above). Don't conclude all of lucida is down.** |
+| `.download-button` click does nothing | Flaky — reload `?url=` page & click again; confirm `*.crdownload` appears within ~20s |
+| Duplicate `Foo (1).flac` | Double-click fired twice — move the dup to ~/.Trash (never permanent-delete) |
+| `python3: No module named requests` | Use `/usr/local/bin/python3` instead of bare `python3` |
 
 ---
 
 ## Source quality priority
 
-Prefer: **Qobuz** (24-bit/192kHz) > **Tidal** (24-bit/96kHz) > **Amazon** (24-bit) > **Deezer** (16-bit)  
-Never: Soundcloud (lossy MP3).  
-Amazon is the default (ASIN-based URLs). Switch to Qobuz when quality matters.
+Standing rule: **Amazon Music FIRST**, then fall back to Qobuz → Tidal → Deezer if the track
+isn't on Amazon (or Amazon's lucida backend is down).
+Quality order once choosing among available sources:
+**Qobuz** (24-bit/192kHz) > **Tidal** (24-bit/96kHz) > **Amazon** (24-bit) > **Deezer** (16-bit).
+Never: Soundcloud / any lossy MP3.
