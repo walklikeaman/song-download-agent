@@ -699,6 +699,8 @@ def fix_file(filepath: str, multi_artists: set | None = None) -> None:
 
     if not title or not artist:
         print("  SKIP: no title or artist — cannot search.")
+        if removed:
+            audio.save()
         return
 
     # ── MusicBrainz original date (via ISRC) ────────────────────────────────
@@ -779,14 +781,14 @@ def fix_file(filepath: str, multi_artists: set | None = None) -> None:
         else:
             print("  No results from any source.")
 
-        # Fix Various Artists even when iTunes missed
-        current_aa = tag("albumartist")
-        if current_aa:
-            resolved_aa, was_various = resolve_albumartist(artist, current_aa)
-            if was_various:
-                audio["albumartist"] = resolved_aa
-                updated.append(f"albumartist='{resolved_aa}' (was Various Artists)")
-                print(f"  albumartist : 'Various Artists' → '{resolved_aa}'")
+    # Fix Various Artists already in the file — maybe_set above never overwrites it
+    current_aa = tag("albumartist")
+    if current_aa:
+        resolved_aa, was_various = resolve_albumartist(artist, current_aa)
+        if was_various:
+            audio["albumartist"] = resolved_aa
+            updated.append(f"albumartist='{resolved_aa}' (was Various Artists)")
+            print(f"  albumartist : 'Various Artists' → '{resolved_aa}'")
 
     # ── Genre — must never be blank ──────────────────────────────────────────
     current_genre = tag("genre")
@@ -828,11 +830,14 @@ def fix_file(filepath: str, multi_artists: set | None = None) -> None:
         else:
             print("  Lyrics  : not found in any source")
 
-    if updated:
+    # Watermark removal alone is a change worth saving
+    if updated or removed:
         audio.save()
         print(f"  Updated : {len(updated)} tag(s)")
         for u in updated:
             print(f"    + {u}")
+        for r in removed:
+            print(f"    - {r}")
     else:
         print("  No changes needed — tags already complete.")
 

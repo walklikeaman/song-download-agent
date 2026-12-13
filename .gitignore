@@ -16,3 +16,5 @@ artist_genres.json
 __pycache__/
 *.pyc
 *.pyo
+
+/Music Archive/

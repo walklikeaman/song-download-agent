@@ -1,5 +1,12 @@
 # Song Download Agent
 
+## Обязательное правило отбора песен
+
+Скачивать и добавлять в коллекцию только песни, которые пользователь лайкнул в Spotify. Нелайкнутые треки альбома намеренно не выбраны пользователем: не считать их недостающими, не скачивать и не спрашивать, нужно ли добавить их для полноты альбома. Упоминание альбома или EP само по себе не разрешает скачивание нелайкнутых треков. Полноту результата проверять относительно выбранных лайкнутых песен, а не всего трек-листа релиза. Отступать от этого правила только по прямому новому указанию пользователя скачать конкретные нелайкнутые песни.
+
+Журнал пропущенного Hi-Res: [HIRES-JOURNAL.md](HIRES-JOURNAL.md).
+Если найден релиз 24 бит, но сохранена 16-битная версия, добавить подтверждённую ссылку, качество и дату в `Music Archive/hires-journal.json` и выполнить `python3 hires_journal.py`. Указывать точную ошибку и регион; неизвестные причины не предполагать. Загрузчик автоматически сверяет зарегистрированные случаи с реальными FLAC и обновляет журнал после каждого запуска. При успешном обновлении качества запись остаётся в истории.
+
 Download hi-res lossless audio and automatically enrich every FLAC with complete, correct metadata — original release dates, genre, lyrics, and cover art. No GUI required.
 
 ## How it works
@@ -98,3 +105,5 @@ The `artist` and `albumartist` tags stay as-is. Only `ARTISTSORT` and `ALBUMARTI
 ## Full documentation
 
 See [WIKI.md](WIKI.md) for the complete reference — every rule, every API source, every tag explained.
+
+See [the Hi-Res source workflow](wiki/source-fallback.md) for Spotify release matching and fallback order.
